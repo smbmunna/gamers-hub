@@ -1,5 +1,6 @@
 
-import logo from "../assets/9618073.jpg";
+import { HStack, Image, Text } from "@chakra-ui/react";
+import logo from "../assets/logo.jpg";
 
 const Navbar = () => {
     return (
