@@ -1,6 +1,7 @@
 import {Grid, GridItem} from '@chakra-ui/react'; 
 import './App.css'
 import Navbar from './components/Navbar';
+import GameGrid from './components/GameGrid';
 
 function App() {
 
@@ -13,11 +14,11 @@ function App() {
         <GridItem area="nav">
             <Navbar/>
         </GridItem>
-        <GridItem area="aside" bg='red' display={{base: 'none', lg: 'block'}}>
+        <GridItem area="aside" display={{base: 'none', lg: 'block'}}>
             aside
         </GridItem>
-        <GridItem area="main" bg='yellow'>
-            Main
+        <GridItem area="main">
+            <GameGrid/>
         </GridItem>
       </Grid>
     </>
