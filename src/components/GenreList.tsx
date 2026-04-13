@@ -2,10 +2,10 @@ import useGenre from "@/hooks/useGenre";
 
 
  const GenreList=()=>{
-    const {genres}= useGenre(); 
+    const {data}= useGenre(); 
     return(
         <div>
-            {genres.map(genre=><li key={genre.id}>{genre.name}</li>)}
+            {data.map(genre=><li key={genre.id}>{genre.name}</li>)}
         </div>
     )
 }
