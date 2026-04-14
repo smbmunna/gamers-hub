@@ -1,9 +1,12 @@
 import useGenre from "@/hooks/useGenre";
-import { List , ListItem, HStack, Image, Text } from "@chakra-ui/react";
+import { List , ListItem, HStack, Image, Text, Spinner } from "@chakra-ui/react";
 
 
 const GenreList = () => {
-    const { data } = useGenre();
+    const { data, isLoading, error } = useGenre();
+    if(isLoading) return <Spinner/>; 
+    if(error) return null; 
+
     return (
         <List.Root unstyled>
             {data.map(genre =>
