@@ -3,8 +3,13 @@ import './App.css'
 import Navbar from './components/Navbar';
 import GameGrid from './components/GameGrid';
 import GenreList from './components/GenreList';
+import { useState } from 'react';
+import type { Genre } from './hooks/useGenre';
 
 function App() {
+
+  const [seletcedGenre, setSelectedGenre] = useState<Genre| null>(null);
+
 
   return (
     <>
@@ -21,10 +26,10 @@ function App() {
             <Navbar/>
         </GridItem>
         <GridItem area="aside" paddingX={5} display={{base: 'none', lg: 'block'}}>
-            <GenreList/>
+            <GenreList onSelectedGenre={(genre)=>setSelectedGenre(genre)}/>
         </GridItem>
         <GridItem area="main">
-            <GameGrid/>
+            <GameGrid selectedGenre={seletcedGenre} />
         </GridItem>
       </Grid>
     </>
