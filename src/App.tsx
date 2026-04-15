@@ -6,10 +6,13 @@ import GenreList from './components/GenreList';
 import { useState } from 'react';
 import type { Genre } from './hooks/useGenre';
 import PlatformSelector from './components/PlatformSelector';
+import type { Platform } from './hooks/usePlatforms';
+
 
 function App() {
 
   const [seletcedGenre, setSelectedGenre] = useState<Genre| null>(null);
+  const [selectedPlatform, setSelectedPlatform] = useState<Platform | null>(null);
 
 
   return (
@@ -30,8 +33,8 @@ function App() {
             <GenreList onSelectedGenre={(genre)=>setSelectedGenre(genre)} selectedGenre={seletcedGenre}/>
         </GridItem>
         <GridItem area="main">
-            <PlatformSelector/>
-            <GameGrid selectedGenre={seletcedGenre} />
+            <PlatformSelector selectedPlatform={selectedPlatform} onSelectPlatform= {(platform)=>setSelectedPlatform(platform)}/>
+            <GameGrid selectedPlatform={selectedPlatform} selectedGenre={seletcedGenre} />
         </GridItem>
       </Grid>
     </>

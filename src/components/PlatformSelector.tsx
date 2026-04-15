@@ -1,27 +1,39 @@
-import usePlatforms from "@/hooks/usePlatforms";
-import { Button, Menu, Portal } from "@chakra-ui/react";
+import usePlatforms, { type Platform } from "@/hooks/usePlatforms";
+import { Button, Menu } from "@chakra-ui/react";
 import { IoChevronDownCircleOutline } from "react-icons/io5";
 
+interface Props{
+    onSelectPlatform: (platform)=> void; 
+    selectedPlatform: Platform | null; 
+}
 
-const PlatformSelector = () => {
-    const {data, isLoading, error}= usePlatforms(); 
+const PlatformSelector = ({onSelectPlatform, selectedPlatform}: Props) => {
+    const { data, error } = usePlatforms();
+    
+    if (error) return null;
     return (
         <Menu.Root>
             <Menu.Trigger asChild>
                 <Button variant="outline">
-                    Platform
+                    {selectedPlatform?.name || 'Platform'}
                     <IoChevronDownCircleOutline />
                 </Button>
             </Menu.Trigger>
-                <Menu.Positioner>
-                    <Menu.Content>
-                        <Menu.ItemGroup>
-                            {
-                                data.map(platform=><Menu.Item key={platform.id} value={platform.name}>{platform.name}</Menu.Item>)
-                            }
-                        </Menu.ItemGroup>
-                    </Menu.Content>
-                </Menu.Positioner>
+            <Menu.Positioner>
+                <Menu.Content>
+                    <Menu.ItemGroup>
+                        {
+                            data.map(platform =>
+                                <Menu.Item
+                                    onClick={()=>onSelectPlatform(platform)}
+                                    key={platform.id}
+                                    value={platform.name}>
+                                    {platform.name}
+                                </Menu.Item>)
+                        }
+                    </Menu.ItemGroup>
+                </Menu.Content>
+            </Menu.Positioner>
         </Menu.Root >
     )
 }
