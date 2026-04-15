@@ -19,7 +19,7 @@ const GenreList = ({ onSelectedGenre, selectedGenre }: Props) => {
                     <HStack>
                         <Image boxSize="30px" src={genre.image_background} />
                         <Link
-                            fontWeight={genre.id == selectedGenre.id ? 'bold' : 'normal'}
+                            fontWeight={genre.id == selectedGenre?.id ? 'bold' : 'normal'}
                             onClick={() => onSelectedGenre(genre)}
                             _hover={{ textDecoration: "underline" }}>
                             {genre.name}
