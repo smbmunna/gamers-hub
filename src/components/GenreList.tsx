@@ -1,12 +1,13 @@
 import useGenre, { type Genre } from "@/hooks/useGenre";
 import { List, HStack, Image, Spinner, Link } from "@chakra-ui/react";
 
-interface Props{
-    onSelectedGenre: (genre : Genre)=>void; 
+interface Props {
+    onSelectedGenre: (genre: Genre) => void;
+    selectedGenre: Genre | null;
 }
 
 
-const GenreList = ({onSelectedGenre}: Props) => {
+const GenreList = ({ onSelectedGenre, selectedGenre }: Props) => {
     const { data, isLoading, error } = useGenre();
     if (isLoading) return <Spinner />;
     if (error) return null;
@@ -18,8 +19,9 @@ const GenreList = ({onSelectedGenre}: Props) => {
                     <HStack>
                         <Image boxSize="30px" src={genre.image_background} />
                         <Link
-                           onClick={()=> onSelectedGenre(genre)}
-                         _hover={{textDecoration: "underline"}}>
+                            fontWeight={genre.id == selectedGenre.id ? 'bold' : 'normal'}
+                            onClick={() => onSelectedGenre(genre)}
+                            _hover={{ textDecoration: "underline" }}>
                             {genre.name}
                         </Link>
                     </HStack>
