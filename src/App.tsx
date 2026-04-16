@@ -12,16 +12,13 @@ import SortSelector from './components/SortSelector';
 export interface GameQuery {
   genre: Genre;
   platform: Platform; 
-  sortOrder: string
+  sortOrder: string; 
+  searchText: string; 
 }
 
 
 function App() {
   const [gameQuery, setGameQuery] = useState<GameQuery>({} as GameQuery);
-
-  //const [seletcedGenre, setSelectedGenre] = useState<Genre| null>(null);
-  //const [selectedPlatform, setSelectedPlatform] = useState<Platform | null>(null);
-
 
   return (
     <>
@@ -35,7 +32,7 @@ function App() {
         }}
       >
         <GridItem area="nav">
-          <Navbar />
+          <Navbar onSearch={(searchText)=>setGameQuery({...gameQuery, searchText})}/>
         </GridItem>
         <GridItem area="aside" paddingX={5} display={{ base: 'none', lg: 'block' }}>
           <GenreList onSelectedGenre={(genre) => setGameQuery({ ...gameQuery, genre })} selectedGenre={gameQuery.genre} />
