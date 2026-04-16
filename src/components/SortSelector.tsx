@@ -1,24 +1,44 @@
 import { Button, Menu } from "@chakra-ui/react";
 import { IoChevronDownCircleOutline } from "react-icons/io5";
 
-const SortSelector = () => {
+interface Props {
+    onSelecSortOrder: (sortOrder: string)=> void; 
+    sortOrder: string; 
+}
+
+const SortSelector = ({onSelecSortOrder, sortOrder}: Props) => {
+    const SortOrders = [
+        { value: '', label: 'Relevance' },
+        { value: '-added', label: 'Date added' },
+        { value: 'name', label: 'Name' },
+        { value: '-released', label: 'Release Date' },
+        { value: '-metacritic', label: 'Popularity' },
+        { value: '-rating', label: 'Average rating' }
+    ]
+
+    const currentSortOrder= SortOrders.find(order=> order.value===sortOrder); 
     return (
         <Menu.Root>
             <Menu.Trigger asChild>
                 <Button variant="outline">
-                    Order by: Relevance
+                    Order by: {currentSortOrder?.label || 'Relevance'}
                     <IoChevronDownCircleOutline />
                 </Button>
             </Menu.Trigger>
             <Menu.Positioner>
                 <Menu.Content>
                     <Menu.ItemGroup>
-                                <Menu.Item value="">Relevance </Menu.Item>
-                                <Menu.Item value="">Date Added </Menu.Item>
-                                <Menu.Item value="">Name </Menu.Item>
-                                <Menu.Item value="">Release Date </Menu.Item>
-                                <Menu.Item value="">Popularity </Menu.Item>
-                                <Menu.Item value="">Average Rating</Menu.Item>
+                        {
+                            SortOrders.map(sort =>
+                                <Menu.Item
+                                    onClick={() => onSelecSortOrder(sort.value)}
+                                    key={sort.label}
+                                    value={sort.value}
+                                >
+                                    {sort.label}
+                                </Menu.Item>)
+                        }
+                        <Menu.Item value="">Relevance </Menu.Item>
                     </Menu.ItemGroup>
                 </Menu.Content>
             </Menu.Positioner>
