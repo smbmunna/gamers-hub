@@ -8,11 +8,17 @@ import type { Genre } from './hooks/useGenre';
 import PlatformSelector from './components/PlatformSelector';
 import type { Platform } from './hooks/usePlatforms';
 
+export interface GameQuery{
+  genre: Genre;
+  platform: Platform
+}
+
 
 function App() {
+  const [gameQuery, setGameQuery]= useState<GameQuery>({} as GameQuery); 
 
-  const [seletcedGenre, setSelectedGenre] = useState<Genre| null>(null);
-  const [selectedPlatform, setSelectedPlatform] = useState<Platform | null>(null);
+  //const [seletcedGenre, setSelectedGenre] = useState<Genre| null>(null);
+  //const [selectedPlatform, setSelectedPlatform] = useState<Platform | null>(null);
 
 
   return (
@@ -30,11 +36,11 @@ function App() {
             <Navbar/>
         </GridItem>
         <GridItem area="aside" paddingX={5} display={{base: 'none', lg: 'block'}}>
-            <GenreList onSelectedGenre={(genre)=>setSelectedGenre(genre)} selectedGenre={seletcedGenre}/>
+            <GenreList onSelectedGenre={(genre)=>setGameQuery({...gameQuery, genre})} selectedGenre={gameQuery.genre}/>
         </GridItem>
         <GridItem area="main">
-            <PlatformSelector selectedPlatform={selectedPlatform} onSelectPlatform= {(platform)=>setSelectedPlatform(platform)}/>
-            <GameGrid selectedPlatform={selectedPlatform} selectedGenre={seletcedGenre} />
+            <PlatformSelector selectedPlatform={gameQuery.platform} onSelectPlatform= {(platform)=>setGameQuery({...gameQuery, platform})}/>            
+            <GameGrid gameQuery={gameQuery} />
         </GridItem>
       </Grid>
     </>
