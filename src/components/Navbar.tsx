@@ -2,12 +2,14 @@
 import { HStack, Image, Text } from "@chakra-ui/react";
 import logo from "../assets/logo.jpg";
 import ColorModeSwitch from "./ColorModeSwitch";
+import SearchInput from "./SearchInput";
 
 const Navbar = () => {
     
     return (
-        <HStack justify="space-between" padding="10px">
-            <Image src={logo} boxSize='60px' />            
+        <HStack padding="10px" justify="space-between">
+            <Image src={logo} boxSize='60px' />    
+            <SearchInput/>        
             <ColorModeSwitch/>
         </HStack>
     )
