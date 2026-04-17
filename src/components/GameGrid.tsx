@@ -15,7 +15,7 @@ const GameGrid = ({ gameQuery }: Props) => {
     return (
         <>
             {error && <Text>{error}</Text>}
-            <SimpleGrid columns={{ sm: 1, md: 2, lg: 3, xl: 4 }} gap={{ lg: "20px" }} padding={5}>
+            <SimpleGrid columns={{ sm: 1, md: 2, lg: 3, xl: 4}} gap={{ lg: "30px" }} padding={5}>
                 {isLoading && skeletons.map(skl => <GameCardContainer key={skl}><GameCardSkeleton /></GameCardContainer>)}
                 {data.map(game =>
                     <GameCardContainer

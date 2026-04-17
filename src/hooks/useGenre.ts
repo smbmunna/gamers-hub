@@ -1,4 +1,5 @@
-import useData from "./useData";
+import genres from "@/data/genres";
+//import useData from "./useData";
 
 export interface Genre {
     id: number,
@@ -7,6 +8,9 @@ export interface Genre {
 }
 
 
-const useGenre = () => useData<Genre>('/genres')
+//const useGenre = () => useData<Genre>('/genres')
+const useGenre = () => {
+    return {data:genres, isLoading: false, error: null}; 
+}
 
 export default useGenre; 
