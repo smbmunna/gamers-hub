@@ -20,7 +20,7 @@ const GameGrid = ({ gameQuery }: Props) => {
                 {data.map(game =>
                     <GameCardContainer
                         key={game.id}>
-                        <GameCard game={game}>{game.id} {game.name}</GameCard>
+                        <GameCard game={game}></GameCard>
                     </GameCardContainer>)}
             </SimpleGrid>
         </>

@@ -1,4 +1,4 @@
-import type { Platform } from "@/hooks/useGames";
+
 
 import { FaWindows, FaPlaystation, FaXbox, FaApple, FaLinux, FaAndroid } from "react-icons/fa";
 import { MdPhoneIphone } from "react-icons/md";
@@ -6,6 +6,7 @@ import { BsNintendoSwitch } from "react-icons/bs";
 import { BsGlobe } from "react-icons/bs";
 import { HStack, Icon } from "@chakra-ui/react";
 import type { IconType } from "react-icons";
+import type { Platform } from "@/hooks/usePlatforms";
 
 interface Props {
     platforms: Platform[]

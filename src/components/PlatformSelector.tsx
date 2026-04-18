@@ -3,7 +3,7 @@ import { Button, Menu } from "@chakra-ui/react";
 import { IoChevronDownCircleOutline } from "react-icons/io5";
 
 interface Props{
-    onSelectPlatform: (platform)=> void; 
+    onSelectPlatform: (platform: Platform)=> void; 
     selectedPlatform: Platform | null; 
 }
 

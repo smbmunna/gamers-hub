@@ -5,7 +5,7 @@ import ColorModeSwitch from "./ColorModeSwitch";
 import SearchInput from "./SearchInput";
 
 interface Props{
-    onSearch: (searchText)=> void; 
+    onSearch: (searchText: string)=> void; 
 }
 
 const Navbar = ({onSearch}: Props) => {

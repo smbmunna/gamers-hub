@@ -11,7 +11,7 @@ const SearchInput = ({ onSearch }: Props) => {
     return (
         <form onSubmit={(e) => {
             e.preventDefault();
-            onSearch(ref.current.value);
+            onSearch(ref.current?.value ?? "");
         }}>
             <Box display="flex" justifyContent="center">
                 <InputGroup startElement={<FaSearch />}>
