@@ -1,0 +1,33 @@
+1. Genre selection-> clear all the other filters. 
+2. Bg apply (selected) on genre selection
+
+next js project
+1. keep both query params together. 
+2. include search button text in the query params. 
+3. Bg apply (selected) on genre selection
+
+http://localhost:3000/en?gener=2&platform=4&search=limbo
+4. cross button to clear the platform param. 
+
+5. http://localhost:3000/en?gener=2&platform=4&&search=limbo
+
+what is alias import
+why next js runs slow on dev mode but fast in production mode. 
+
+tasks: 
+1. Genre bg change on selection
+2. Genre double selection= Genre filter reset. 
+3. Current filter will be added in form of tabs beside platforms dropdown with cross btn just like daraz. 
+4. search bar functionalityDear Hiring Team,
+
+I am excited to apply for the Frontend Engineer position at ZephyraTech Solutions. I have hands-on experience building responsive web applications using React, Next.js, JavaScript/TypeScript, and modern frontend development practices.
+
+Coming from a background in ERP software implementation, I bring strong problem-solving, communication, and user-focused thinking to software development. I am passionate about creating intuitive web experiences, continuously learning, and contributing to impactful products.
+
+I would welcome the opportunity to contribute to your team and grow alongside ZephyraTech Solutions.
+
+Thank you for your consideration.
+
+Best regards,
+Mahmud Munna
+
